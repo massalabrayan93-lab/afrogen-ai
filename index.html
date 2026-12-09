@@ -1,37 +1,109 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AFROGEN AI</title>
-  <style>
-    body {
-      background: #050816;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px 20px;
-    }
-    h1 {
-      color: #168cff;
-      font-size: 42px;
-    }
-    p {
-      color: #b8c7e0;
-    }
-    button {
-      background: #087cff;
-      color: white;
-      border: none;
-      padding: 14px 25px;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFROGEN AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #050816;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #12345c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 { color: #168cff; margin: 0; }
+.status { color: #39d98a; font-size: 13px; }
+main {
+  max-width: 750px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+h2 { font-size: 30px; }
+p { color: #a9bdd8; }
+.chat {
+  margin-top: 40px;
+  background: #0c1530;
+  border: 1px solid #164b83;
+  border-radius: 15px;
+  padding: 20px;
+}
+textarea {
+  width: 100%;
+  min-height: 110px;
+  background: #050816;
+  border: 1px solid #24558b;
+  border-radius: 10px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+  resize: vertical;
+}
+button {
+  margin-top: 15px;
+  padding: 13px 25px;
+  background: #087cff;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  color: #b8d8ff;
+  text-align: left;
+}
+footer {
+  text-align: center;
+  color: #61738d;
+  padding: 30px;
+}
+</style>
 </head>
 <body>
+<header>
   <h1>AFROGEN AI</h1>
-  <p>Bienvenue dans une nouvelle génération d'intelligence artificielle.</p>
-  <button>Commencer</button>
+  <span class="status">● En ligne</span>
+</header>
+
+<main>
+  <h2>Bienvenue dans AFROGEN AI</h2>
+  <p>Votre espace intelligent de nouvelle génération.</p>
+
+  <section class="chat">
+    <h3>Comment puis-je vous aider ?</h3>
+    <textarea id="question" placeholder="Écrivez votre message ici..."></textarea>
+    <button onclick="sendMessage()">Envoyer</button>
+    <div id="result"></div>
+  </section>
+</main>
+
+<footer>AFROGEN AI © 2026</footer>
+
+<script>
+function sendMessage() {
+  const question = document.getElementById("question").value.trim();
+  const result = document.getElementById("result");
+
+  if (!question) {
+    result.textContent = "Écrivez d'abord un message.";
+    return;
+  }
+
+  result.textContent =
+    "Votre message : " + question +
+    " — L'intelligence artificielle sera bientôt connectée.";
+}
+</script>
 </body>
 </html>
