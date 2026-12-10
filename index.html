@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,46 +6,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AFROGEN AI</title>
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   background: #050816;
   color: white;
   font-family: Arial, sans-serif;
-  text-align: center;
 }
 header {
-  padding: 25px;
+  padding: 22px;
   color: #168cff;
-  font-size: 28px;
+  font-size: 25px;
   font-weight: bold;
+  border-bottom: 1px solid #14294a;
 }
 main {
-  padding: 80px 20px;
+  max-width: 700px;
+  margin: auto;
+  padding: 45px 18px;
+  text-align: center;
 }
-h1 {
-  font-size: 38px;
-  color: #168cff;
+h1 { color: #168cff; font-size: 34px; }
+.intro { color: #bdcce2; }
+.chat {
+  margin-top: 35px;
+  background: #0c1730;
+  border: 1px solid #174477;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: left;
 }
-p {
-  color: #c4d2e8;
-  font-size: 17px;
+#messages {
+  min-height: 130px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #14294a;
+  overflow-wrap: anywhere;
+}
+.user { background: #0755a5; }
+form { display: flex; gap: 8px; margin-top: 15px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #2864a3;
+  background: #050816;
+  color: white;
 }
 button {
+  padding: 13px 17px;
+  border: 0;
+  border-radius: 9px;
   background: #087cff;
   color: white;
-  border: 0;
-  padding: 15px 30px;
-  border-radius: 10px;
-  font-size: 17px;
+  font-weight: bold;
 }
+#start { margin-top: 20px; }
 </style>
 </head>
 <body>
 <header>AFROGEN AI</header>
 <main>
 <h1>Bienvenue dans le futur</h1>
-<p>La nouvelle génération d'intelligence artificielle.</p>
-<button>Commencer</button>
+<p class="intro">Votre nouvelle génération d'intelligence artificielle.</p>
+<button id="start">Commencer</button>
+
+<section class="chat" id="chat">
+  <h2>Chat IA</h2>
+  <div id="messages">
+    <div class="message">Bienvenue sur AFROGEN AI ! Écrivez votre premier message.</div>
+  </div>
+  <form id="chatForm">
+    <input id="question" type="text"
+      placeholder="Écrivez votre message..." required>
+    <button type="submit">Envoyer</button>
+  </form>
+</section>
 </main>
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("question");
+const messages = document.getElementById("messages");
+
+document.getElementById("start").onclick = () => {
+  input.focus();
+  document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+};
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  messages.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent = "Votre message est bien reçu. La connexion au moteur d'intelligence artificielle sera ajoutée à la prochaine étape.";
+  messages.appendChild(reply);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+};
+</script>
 </body>
 </html>
